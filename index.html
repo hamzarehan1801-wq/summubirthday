@@ -1,0 +1,121 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎉 Summaiya!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      text-align: center;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 50px;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin: 15px 40px;
+      line-height: 1.6;
+    }
+
+    #giftBtn {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      color: #ff5e62;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+
+    #giftBtn:hover {
+      transform: scale(1.1);
+      background: #ffe6e6;
+    }
+
+    #message {
+      display: none;
+      font-size: 1.2em;
+      margin-top: 30px;
+      color: #fff;
+      text-shadow: 1px 1px 4px #000;
+    }
+
+    img {
+      max-width: 300px;
+      margin-top: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px #000;
+    }
+
+    /* Confetti style */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      top: -10px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Birthday ❤️ Summaiya!</h1>
+  <p>Click the gift below to see your surprise!</p>
+  <button id="giftBtn">🎁 Open Gift</button>
+
+  <div id="message">
+    <p>
+      Summaiya…<br><br>
+      Aaj ka din mere liye bhi utna hi special hai jitna shayad tumhare liye hoga. Main zyada bade lafzon mein kuch kehna nahi chahta, bas jo dil mein hai woh seedha kehna chahta hoon.<br><br>
+      Tumhari saadgi, tumhari muskurahat aur tumhara baat karne ka andaz bohat alag aur khoobsurat hai. Tum jab hasti ho to lagta jaise aas paas ka mahol thoda aur sukoon bhara ho gaya ho.<br><br>
+      Main dua karta hoon ke tumhari zindagi mein khushiyan hi khushiyan aayen, tumhare har khwab poore hon aur tum hamesha aise hi dil se muskurati raho.<br><br>
+      Hamari jo bhi dosti ya jo bhi hai samjhin na main umeed karta hoon ke yeh hamesha achi yaadon ke saath zinda rahe aur zindagi humein jo bhi raasta dikhaye, woh sukoon aur khushi wala ho.<br><br>
+      Birthday bohat bohat mubarak ho Summaiya. Allah tumhari zindagi ko sukoon, kamyabi aur hamesha achi cheezon se nawaze.<br><br>
+      Ameen… ❤️ (Main bhi dil se ameen kehta hoon)
+    </p>
+    <img src="https://i.imgur.com/1ZQZ1Zs.png" alt="Birthday Art">
+  </div>
+
+  <audio id="birthdaySong" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <script>
+    const btn = document.getElementById('giftBtn');
+    const msg = document.getElementById('message');
+    const song = document.getElementById('birthdaySong');
+
+    btn.addEventListener('click', () => {
+      msg.style.display = 'block';
+      song.play();
+      launchConfetti(100);
+      btn.style.display = 'none';
+    });
+
+    function launchConfetti(num) {
+      for(let i=0; i<num; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.left = `${Math.random()*100}vw`;
+        confetti.style.animationDuration = `${3 + Math.random()*2}s`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+  </script>
+</body>
+</html>
